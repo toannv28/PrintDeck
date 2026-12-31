@@ -38,6 +38,22 @@ PrintDeck V10.0 Alpha 1
 
 Download the HTML and open it in a modern local browser. It uses the actual V10.0 Alpha 1 Dashboard HTML, CSS and JavaScript with explicitly simulated monitor-only telemetry. No configured printer, credentials or remote requests are supplied. Printer commands and external requests are blocked; individual settings subpages are not available offline. The mock fixture is also provided as demo_telemetry.json. JS syntax was checked, but the live browser rendering could not be checked in the current execution environment.
 
+### Hardware design
+
+| Front view | Rear cover removed |
+|---|---|
+| ![Front](docs/demo/printdeck_cad_front.png) | ![Internal CAD](docs/demo/printdeck_cad_rear.png) |
+
+| Encoder bracket P14 | Encoder mounting |
+|---|---|
+| ![P14 detail](docs/demo/printdeck_p14_detail.png) | ![P14 mount](docs/demo/printdeck_p14_mount.png) |
+
+### Firmware architecture and GPIO reference
+
+![Alpha 1 architecture](docs/demo/printdeck_architecture.png)
+
+![GPIO map](docs/demo/printdeck_gpio.png)
+
 ## Bắt đầu
 
 1. Đọc [hướng dẫn cài đặt/build](docs/BUILD_VI.md) và [sơ đồ phần cứng](docs/HARDWARE_VI.md).
