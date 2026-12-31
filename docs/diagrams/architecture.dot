@@ -1,0 +1,31 @@
+digraph G {
+ graph [bgcolor="#ffffff", pad=0.24, nodesep=0.32, ranksep=0.48, dpi=150, fontname="DejaVu Sans", labelloc=t, label="PrintDeck V10.0 Alpha 1 | Modular Foundation\n20 Arduino tabs + shared C++ modules", fontsize=20];
+ node [shape=box, style="rounded,filled", fillcolor="#e8f1f3", color="#a4bac5", fontname="DejaVu Sans", fontsize=12, margin="0.17,0.13"];
+ edge [color="#57707d", arrowsize=0.7, fontname="DejaVu Sans", fontsize=10];
+ printer [label="Bambu Lab Printer\nMQTT reports / requests", fillcolor="#173b4b", fontcolor="white"];
+ network [label="11 MQTTNetwork\nWi-Fi / MQTT / telemetry"];
+ state [label="Shared state & existing control policy\nPrinterData · AMS · Fleet", fillcolor="#d8ebdf", color="#67a284"];
+ lifecycle [label="19 AppLifecycle\nsetup() / loop()", fillcolor="#173b4b", fontcolor="white"];
+ web [label="12/14–17 Web\nAuth · Dashboard · settings"];
+ services [label="05–07 Services\nAnalytics · events · alerts"];
+ ui [label="02/04/08 Local UI\nFonts · themes · rendering"];
+ sensors [label="03/04 Local hardware\nEC11 · SHT41 · LED"];
+ storage [label="09 Config · 13 OTA · 18 Reset"];
+ subgraph cluster_modules {
+   label="Extracted modules / resources"; labeljust=l;
+   color="#8aafb0"; style="rounded,dashed"; fontname="DejaVu Sans"; fontsize=12;
+   core [label="CoreConfig.h\nTelemetryRules.h/.cpp", fillcolor="#d3ede9"];
+   profile [label="BoardMini.h\nPins / screen / encoder", fillcolor="#d3ede9"];
+   assets [label="Asset headers\nFont atlas / icons / generated HTML", fillcolor="#d3ede9"];
+   {rank=same;core;profile;assets}
+ }
+ hardware [label="Current hardware only\nESP32-S3-Zero + ST7789 320 × 240", fillcolor="#173b4b", fontcolor="white"];
+ printer -> network [dir=both];
+ network -> state [dir=both];
+ lifecycle -> state [style=dashed,label="orchestration"];
+ state -> web [dir=both]; state -> services; state -> ui; state -> sensors [dir=both]; lifecycle -> storage [style=dashed];
+ {rank=same;web;services;ui;sensors;storage}
+ state -> core [style=dashed];
+ ui -> assets [style=dashed]; web -> assets [style=dashed]; sensors -> profile [style=dashed];
+ profile -> hardware; ui -> hardware;
+}

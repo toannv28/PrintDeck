@@ -1,0 +1,126 @@
+{
+  "baseline_sha256": "49a848138633f5370fe006ccd356e8241bf0948abb71a97612f4e66094b6d2ad",
+  "sections": [
+    "PrintDeck_V10_0_Alpha1.ino",
+    "01_Preview.ino",
+    "02_DisplayHelpers.ino",
+    "03_InputSensorClock.ino",
+    "04_ThemeBacklightLED.ino",
+    "05_Analytics.ino",
+    "06_EventJournal.ino",
+    "07_NotificationsAlerts.ino",
+    "08_ScreenRendering.ino",
+    "09_Configuration.ino",
+    "10_WiFiProvisioning.ino",
+    "11_MQTTNetwork.ino",
+    "12_WebAuth.ino",
+    "13_OTA_UISettings.ino",
+    "14_WebDashboard.ino",
+    "15_AutomationFleetProfiles.ino",
+    "16_PrintIntelligence.ino",
+    "17_ManagementRoutes.ino",
+    "18_FactoryReset.ino",
+    "19_AppLifecycle.ino"
+  ],
+  "edits": [
+    {
+      "file": "PrintDeck_V10_0_Alpha1.ino",
+      "line": 52,
+      "end": 52,
+      "new": "#include \"src/hardware/BoardMini.h\"\n#include \"src/core/CoreConfig.h\"\n#include \"src/core/TelemetryRules.h\"\n\n",
+      "original": "\n"
+    },
+    {
+      "file": "PrintDeck_V10_0_Alpha1.ino",
+      "line": 249,
+      "end": 250,
+      "new": "constexpr int SCREEN_W = pd_board::screenWidth, SCREEN_H = pd_board::screenHeight;\nconstexpr int RESET_BUTTON_PIN = pd_board::resetButton;  // BOOT button, NOT a display pin\n",
+      "original": "constexpr int SCREEN_W = 320, SCREEN_H = 240;\nconstexpr int RESET_BUTTON_PIN = 0;  // BOOT button, NOT a display pin\n"
+    },
+    {
+      "file": "PrintDeck_V10_0_Alpha1.ino",
+      "line": 253,
+      "end": 253,
+      "new": "constexpr uint32_t REQUEST_RETRY_MS = 60000;\n",
+      "original": "constexpr uint32_t STALE_MS = 90000, REQUEST_RETRY_MS = 60000;\n"
+    },
+    {
+      "file": "PrintDeck_V10_0_Alpha1.ino",
+      "line": 316,
+      "end": 319,
+      "new": "constexpr int SHT_SDA_PIN = pd_board::shtSda, SHT_SCL_PIN = pd_board::shtScl;\nconstexpr int ENC_A_PIN = pd_board::encoderA, ENC_B_PIN = pd_board::encoderB, ENC_SW_PIN = pd_board::encoderSwitch, EXTRA_SW_PIN = pd_board::pauseResume, STOP_SW_PIN = pd_board::stop;\nconstexpr int ENC_EDGES_PER_STEP = pd_board::encoderEdgesPerStep;\nconstexpr int ENC_DIRECTION = pd_board::encoderDirection;\n",
+      "original": "constexpr int SHT_SDA_PIN = 8, SHT_SCL_PIN = 9;\nconstexpr int ENC_A_PIN = 13, ENC_B_PIN = 10, ENC_SW_PIN = 4, EXTRA_SW_PIN = 2, STOP_SW_PIN = 1;\nconstexpr int ENC_EDGES_PER_STEP = 4;  // change to 2 for a half-step EC11\nconstexpr int ENC_DIRECTION = 1;      // change to -1 if physical direction is reversed\n"
+    },
+    {
+      "file": "PrintDeck_V10_0_Alpha1.ino",
+      "line": 499,
+      "end": 502,
+      "new": "constexpr int RESERVED_BOARD_LED_PIN=pd_board::onboardReservedLed;\n",
+      "original": "constexpr int RESERVED_BOARD_LED_PIN=21;\n#ifndef EXTERNAL_WS2812_PIN\n#define EXTERNAL_WS2812_PIN 3  // only unassigned pad in the current wiring; strapping pin, high impedance at reset\n#endif\n"
+    },
+    {
+      "file": "02_DisplayHelpers.ino",
+      "line": 1158,
+      "end": 1160,
+      "new": "// freshTemp901 is implemented in src/core/TelemetryRules.cpp.\n",
+      "original": "float freshTemp901(float value,uint32_t age,float maxValue,bool online){\n  return online&&age<STALE_MS&&isfinite(value)&&value>=0&&value<=maxValue?value:-1.0f;\n}\n"
+    },
+    {
+      "file": "11_MQTTNetwork.ino",
+      "line": 5748,
+      "end": 5748,
+      "new": "// fanPercent is implemented in src/core/TelemetryRules.cpp.\n",
+      "original": "int fanPercent(int raw){return raw>=0&&raw<=15?(raw*100+7)/15:-1;}\n"
+    }
+  ],
+  "labels": [
+    {
+      "old": "// PrintDeck V9.0.1 - Waveshare ESP32-S3-Zero, ST7789 320x240\n",
+      "new": "// PrintDeck V10.0 Alpha 1 - Modular Foundation (baseline V9.0.1)\n"
+    },
+    {
+      "old": "    centerText(\"V9.0.1  /  PRODUCT EDITION\",160,163,GRAY,1);\n",
+      "new": "    centerText(\"V10.0 A1 / MODULAR\",160,163,GRAY,1);\n"
+    },
+    {
+      "old": "    WiFiManagerParameter header(\"<hr><h2>PrintDeck V9.0.1 | Quick setup</h2><p>1. Choose your 2.4 GHz Wi-Fi network and enter its password.<br>2. Enter the printer LAN IP, access code and serial number from the printer settings.<br>3. Choose HYBRID for monitoring only, or LAN if local controls are permitted by the printer.<br>4. Set an independent web password (recommended, 8-63 printable ASCII characters, no spaces).<br>5. Save and wait for the monitor to display its network address. Open Web QR from TFT Settings.</p><h3>Printer 1 (base) settings</h3>\");\n",
+      "new": "    WiFiManagerParameter header(\"<hr><h2>PrintDeck V10.0 Alpha 1 | Quick setup</h2><p>1. Choose your 2.4 GHz Wi-Fi network and enter its password.<br>2. Enter the printer LAN IP, access code and serial number from the printer settings.<br>3. Choose HYBRID for monitoring only, or LAN if local controls are permitted by the printer.<br>4. Set an independent web password (recommended, 8-63 printable ASCII characters, no spaces).<br>5. Save and wait for the monitor to display its network address. Open Web QR from TFT Settings.</p><h3>Printer 1 (base) settings</h3>\");\n"
+    },
+    {
+      "old": "    wm.setTitle(\"PrintDeck V9.0.1\");\n",
+      "new": "    wm.setTitle(\"PrintDeck V10.0 Alpha 1\");\n"
+    },
+    {
+      "old": "  d[\"firmware\"]=\"9.0.1\";d[\"dashboardOk\"]=dashboardOk90;d[\"dashboardErrors\"]=dashboardError90;\n",
+      "new": "  d[\"firmware\"]=\"10.0.0-alpha.1\";d[\"dashboardOk\"]=dashboardOk90;d[\"dashboardErrors\"]=dashboardError90;\n"
+    },
+    {
+      "old": "</div></div><footer>Local network · PrintDeck V9.0.1</footer>\n",
+      "new": "</div></div><footer>Local network · PrintDeck V10.0 Alpha 1</footer>\n"
+    },
+    {
+      "old": " text($('brand').value||'PRINTDECK',160,132,24,p.fg,'center',650,300);text('V9.0.1 / PRODUCT EDITION',160,163,10,p.fg,'center');bar(60,193,200,6,f,p)}\n",
+      "new": " text($('brand').value||'PRINTDECK',160,132,24,p.fg,'center',650,300);text('V10.0 A1 / MODULAR',160,163,10,p.fg,'center');bar(60,193,200,6,f,p)}\n"
+    },
+    {
+      "old": "    if(!webAuthenticated())return;webHeaders();String h=v68Page(\"PrintDeck V9.0.1\");\n",
+      "new": "    if(!webAuthenticated())return;webHeaders();String h=v68Page(\"PrintDeck V10.0 Alpha 1\");\n"
+    },
+    {
+      "old": "    h+=\"<section><div style='display:flex;align-items:center;gap:12px'><img src='/printdeck-192.png' width='56' height='56' alt='PrintDeck logo' style='border-radius:12px'><h2>PrintDeck V9.0.1 &middot; Product Edition</h2></div><p>Firmware V9.0.1 | Build \"+String(__DATE__)+\" \"+String(__TIME__)+\"</p><p>ESP32-S3 · 320 x 240 TFT · local MQTT</p><p>Application \"+String(ESP.getSketchSize()/1024)+\" KiB / OTA target \"+String(otaSlotBytes()/1024)+\" KiB</p><p>Boot verification: \"+String(otaCheck75)+\"</p><p><a href='/firmware'>Install local firmware</a> | <a href='/performance'>System health</a> | <a href='/hardware'>Hardware health</a> | <a href='/soak'>Reliability test</a> | <a href='/connection'>Connection Manager</a></p></section>\";\n",
+      "new": "    h+=\"<section><div style='display:flex;align-items:center;gap:12px'><img src='/printdeck-192.png' width='56' height='56' alt='PrintDeck logo' style='border-radius:12px'><h2>PrintDeck V10.0 Alpha 1 &middot; Modular Foundation</h2></div><p>Firmware V10.0 Alpha 1 | Build \"+String(__DATE__)+\" \"+String(__TIME__)+\"</p><p>ESP32-S3 · 320 x 240 TFT · local MQTT</p><p>Application \"+String(ESP.getSketchSize()/1024)+\" KiB / OTA target \"+String(otaSlotBytes()/1024)+\" KiB</p><p>Boot verification: \"+String(otaCheck75)+\"</p><p><a href='/firmware'>Install local firmware</a> | <a href='/performance'>System health</a> | <a href='/hardware'>Hardware health</a> | <a href='/soak'>Reliability test</a> | <a href='/connection'>Connection Manager</a></p></section>\";\n"
+    },
+    {
+      "old": "    report=\"PrintDeck V9.0.1 - Reliability test\\r\\n\";\n",
+      "new": "    report=\"PrintDeck V10.0 Alpha 1 - Reliability test\\r\\n\";\n"
+    },
+    {
+      "old": "<title>PrintDeck V9.0.1</title><style>\n",
+      "new": "<title>PrintDeck V10.0 Alpha 1</title><style>\n"
+    },
+    {
+      "old": "  drawMessage(\"PRINTDECK\", \"Starting V9.0.1...\", demo80?\"Offline demonstration\":\"Connecting Wi-Fi\");\n",
+      "new": "  drawMessage(\"PRINTDECK\", \"Starting V10.0 A1...\", demo80?\"Offline demonstration\":\"Connecting Wi-Fi\");\n"
+    }
+  ]
+}

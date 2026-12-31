@@ -1,0 +1,24 @@
+# Local build output and credentials; do not commit device backups.
+build/
+.pio/
+.vscode/
+__pycache__/
+*.pyc
+*.bin
+*.elf
+*.map
+*.hex
+*.uf2
+*.log
+.env
+.env.*
+secrets.*
+credentials.*
+local/
+backups/
+configuration-backup*.json
+display-backup*.json
+print-history*.csv
+reliability*.csv
+.DS_Store
+Thumbs.db

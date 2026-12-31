@@ -1,0 +1,53 @@
+digraph G {
+ graph [bgcolor="white", pad=0.22, dpi=160, rankdir=LR, nodesep=0.35, ranksep=0.65, fontname="DejaVu Sans", labelloc=t, label="PrintDeck Mini | GPIO configuration\nFirmware V10.0 Alpha 1 — signal map only", fontsize=20];
+ node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+ edge [color="#607985", arrowsize=0.7, penwidth=1.3];
+ board [label=<
+ <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#99b2be">
+ <TR><TD COLSPAN="2" BGCOLOR="#173b4b"><FONT COLOR="white"><B>Waveshare ESP32-S3-Zero</B></FONT></TD></TR>
+ <TR><TD>GPIO 11</TD><TD PORT="g11">MOSI</TD></TR>
+ <TR><TD>GPIO 12</TD><TD PORT="g12">SCLK</TD></TR>
+ <TR><TD>GPIO 6</TD><TD PORT="g6">DC</TD></TR>
+ <TR><TD>GPIO 7</TD><TD PORT="g7">RST</TD></TR>
+ <TR><TD>GPIO 5</TD><TD PORT="g5">BL</TD></TR>
+ <TR><TD>GPIO 13</TD><TD PORT="g13">EC11 A</TD></TR>
+ <TR><TD>GPIO 10</TD><TD PORT="g10">EC11 B</TD></TR>
+ <TR><TD>GPIO 4</TD><TD PORT="g4">EC11 SW</TD></TR>
+ <TR><TD>GPIO 2</TD><TD PORT="g2">Pause / resume</TD></TR>
+ <TR><TD>GPIO 1</TD><TD PORT="g1">Stop</TD></TR>
+ <TR><TD>GPIO 8</TD><TD PORT="g8">I2C SDA</TD></TR>
+ <TR><TD>GPIO 9</TD><TD PORT="g9">I2C SCL</TD></TR>
+ <TR><TD>GPIO 3</TD><TD PORT="g3">LED data*</TD></TR>
+ <TR><TD>GPIO 0</TD><TD>BOOT / reset</TD></TR>
+ <TR><TD>GPIO 21</TD><TD>Onboard RGB reserved</TD></TR>
+ </TABLE>>];
+ tft [label=<
+ <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#99b2be">
+ <TR><TD BGCOLOR="#173b4b"><FONT COLOR="white"><B>ST7789 2-inch**</B></FONT></TD></TR>
+ <TR><TD PORT="din">DIN / SDA</TD></TR>
+ <TR><TD PORT="clk">CLK / SCL</TD></TR>
+ <TR><TD PORT="dc">DC</TD></TR>
+ <TR><TD PORT="rst">RST</TD></TR>
+ <TR><TD PORT="bl">BL (HIGH)</TD></TR>
+ <TR><TD>CS / MISO = -1</TD></TR><TR><TD>Landscape 320 × 240</TD></TR>
+ </TABLE>>];
+ enc [label=<
+ <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#99b2be">
+ <TR><TD BGCOLOR="#173b4b"><FONT COLOR="white"><B>EC11</B></FONT></TD></TR><TR><TD PORT="a">A</TD></TR><TR><TD PORT="b">B</TD></TR><TR><TD PORT="sw">Switch</TD></TR></TABLE>>];
+ keys [label=<
+ <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#99b2be">
+ <TR><TD BGCOLOR="#173b4b"><FONT COLOR="white"><B>Buttons</B></FONT></TD></TR><TR><TD PORT="p">Pause / Resume</TD></TR><TR><TD PORT="s">Stop</TD></TR></TABLE>>];
+ sht [label=<
+ <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#99b2be">
+ <TR><TD BGCOLOR="#173b4b"><FONT COLOR="white"><B>SHT41</B></FONT></TD></TR><TR><TD PORT="da">SDA</TD></TR><TR><TD PORT="cl">SCL</TD></TR></TABLE>>];
+ led [shape=box, style="rounded", color="#99b2be", label="External WS2812B\nExisting data circuit"];
+ board:g11:e -> tft:din:w; board:g12:e -> tft:clk:w; board:g6:e -> tft:dc:w; board:g7:e -> tft:rst:w; board:g5:e -> tft:bl:w;
+ board:g13:e -> enc:a:w [dir=back]; board:g10:e -> enc:b:w [dir=back]; board:g4:e -> enc:sw:w [dir=back];
+ board:g2:e -> keys:p:w [dir=back]; board:g1:e -> keys:s:w [dir=back];
+ board:g8:e -> sht:da:w [dir=both]; board:g9:e -> sht:cl:w [dir=both]; board:g3:e -> led:w;
+ {rank=same;tft;enc;keys;sht;led}
+ tft -> enc -> keys -> sht -> led [style=invis,weight=5];
+ graph [labeljust=l];
+ note [shape=box, style="rounded,filled", fillcolor="#f4f6f7", color="#a4bac5", label="* GPIO3 strapping pin: existing circuit only.\n** TFT pin values from previous User_Setup.h.\nConfirm installed settings and actual wiring.\nPower and ground are not specified here.", fontsize=10];
+ board -> note [style=invis]; {rank=same;board;note}
+}

@@ -1,0 +1,420 @@
+{
+  "parameters_mm_deg": {
+    "body_width": 136,
+    "body_height": 72,
+    "body_depth": 48,
+    "wall": 2.4,
+    "corner_radius": 5,
+    "panel_thickness": 2.4,
+    "clearance": 0.2,
+    "tft_pcb_w": 58.3,
+    "tft_pcb_h": 37.6,
+    "tft_glass_w": 48.8,
+    "tft_glass_h": 35.4,
+    "tft_glass_rise": 2,
+    "tft_total_h": 6,
+    "tft_hole_pitch_x": 53.5,
+    "tft_hole_pitch_y": 31.2,
+    "tft_hole_d": 3,
+    "tft_pilot_d": 2.1,
+    "tft_pcb_thickness": 1.6,
+    "tft_active_w": 40.64,
+    "tft_active_h": 30.48,
+    "encoder_w": 26.5,
+    "encoder_d": 19.3,
+    "encoder_total_h": 30,
+    "encoder_shaft_d": 6,
+    "encoder_shaft_len": 13.5,
+    "encoder_thread_d": 6.8,
+    "encoder_body_w": 12,
+    "encoder_hole_d": 3,
+    "encoder_hole_pitch": 17,
+    "encoder_hole_offset": 6.2,
+    "encoder_header_overhang": 4.5,
+    "encoder_d_flat": 4.5,
+    "encoder_socket_clearance": 0.18,
+    "encoder_press_travel": 0.5,
+    "encoder_mount_pitch": 18,
+    "encoder_mount_wall": 3,
+    "encoder_mount_boss_length": 6,
+    "encoder_mount_head_d": 5.5,
+    "encoder_mount_head_h": 2,
+    "encoder_shaft_top_gap": 1.5,
+    "knob_d": 26,
+    "knob_exposure": 5,
+    "sht_w": 10.5,
+    "sht_h": 15,
+    "esp_w": 18,
+    "esp_h": 23.5,
+    "esp_header_drop": 6,
+    "esp_pcb_t": 1.6,
+    "esp_usb_center_up": 3.25,
+    "esp_usb_offset": 0,
+    "switch_w": 6,
+    "switch_h": 6,
+    "switch_total_h": 5,
+    "switch_body_h": 3.5,
+    "switch_gap": 0.15,
+    "led_count": 18,
+    "led_per_m": 144,
+    "led_width": 12,
+    "led_strip_thickness": 0.8,
+    "grille_angle": 45,
+    "grille_width": 2.5,
+    "grille_pitch": 5,
+    "button_w": 22,
+    "button_h": 8,
+    "button_travel": 0.6,
+    "diffuser_h": 3,
+    "screw_clearance_d": 3.2,
+    "pilot_d": 2.5
+  },
+  "parts": [
+    {
+      "name": "P01_Main_shell",
+      "reference": false,
+      "volume_mm3": 46051.201,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P02_Left_grille",
+      "reference": false,
+      "volume_mm3": 6452.467,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P04_Orange_accent_1",
+      "reference": false,
+      "volume_mm3": 17.55,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P04_Orange_accent_2",
+      "reference": false,
+      "volume_mm3": 17.55,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P04_Orange_accent_3",
+      "reference": false,
+      "volume_mm3": 17.55,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P03_Grille_backing",
+      "reference": false,
+      "volume_mm3": 5541.422,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P05_TFT_bezel",
+      "reference": false,
+      "volume_mm3": 4606.793,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P11_TFT_carrier",
+      "reference": false,
+      "volume_mm3": 4694.696,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P07_Pause_cap",
+      "reference": false,
+      "volume_mm3": 1014.578,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P07a_Pause_symbol_1",
+      "reference": false,
+      "volume_mm3": 1.296,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P07a_Pause_symbol_2",
+      "reference": false,
+      "volume_mm3": 1.296,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P08_Stop_cap",
+      "reference": false,
+      "volume_mm3": 1014.578,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P08a_Stop_symbol",
+      "reference": false,
+      "volume_mm3": 3.672,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P06a_Encoder_well",
+      "reference": false,
+      "volume_mm3": 1324.893,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P06_Knob",
+      "reference": false,
+      "volume_mm3": 3727.238,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P14_Encoder_bracket",
+      "reference": false,
+      "volume_mm3": 2619.074,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_P14_mount_screw_1",
+      "reference": true,
+      "volume_mm3": 80.625,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_P14_mount_screw_2",
+      "reference": true,
+      "volume_mm3": 80.625,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P09_LED_diffuser",
+      "reference": false,
+      "volume_mm3": 5258.518,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P09a_LED_tray",
+      "reference": false,
+      "volume_mm3": 1064.7,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P10_Rear_cover",
+      "reference": false,
+      "volume_mm3": 23444.324,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P12_Electronics_tray",
+      "reference": false,
+      "volume_mm3": 6485.222,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "P13_U_stand",
+      "reference": false,
+      "volume_mm3": 7668.971,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_TFT_glass",
+      "reference": true,
+      "volume_mm3": 3455.04,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_TFT_active_area",
+      "reference": true,
+      "volume_mm3": 61.935,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_TFT_PCB",
+      "reference": true,
+      "volume_mm3": 3462.162,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_TFT_rear_components",
+      "reference": true,
+      "volume_mm3": 3066.912,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_EC11_PCB",
+      "reference": true,
+      "volume_mm3": 795.737,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_EC11_header",
+      "reference": true,
+      "volume_mm3": 309.4,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_EC11_body_and_shaft",
+      "reference": true,
+      "volume_mm3": 1859.695,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_switch_1",
+      "reference": true,
+      "volume_mm3": 139.597,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_switch_2",
+      "reference": true,
+      "volume_mm3": 139.597,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_ESP32_S3_Zero",
+      "reference": true,
+      "volume_mm3": 676.8,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_ESP_USB_C",
+      "reference": true,
+      "volume_mm3": 175.65,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_ESP_pin_header_1",
+      "reference": true,
+      "volume_mm3": 277.5,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_ESP_pin_header_2",
+      "reference": true,
+      "volume_mm3": 277.5,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_SHT41",
+      "reference": true,
+      "volume_mm3": 252.0,
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "name": "REF_WS2812B_strip",
+      "reference": true,
+      "volume_mm3": 1200.0,
+      "valid": true,
+      "solids": 1
+    }
+  ],
+  "overlaps_mm3": [],
+  "export_checks": {
+    "STL": {
+      "count": 21,
+      "edge_incidence_all_2": true
+    },
+    "PrintDeck_complete_assembly.step": {
+      "reimport_valid": true,
+      "solid_count": 38
+    },
+    "PrintDeck_mechanical_assembly.step": {
+      "reimport_valid": true,
+      "solid_count": 21
+    }
+  },
+  "assembly_access": {
+    "tool_diameter_mm": 6,
+    "tool_path_hits_mm3": [],
+    "sampled_install_path_mm": [
+      [
+        -10,
+        35
+      ],
+      [
+        -10,
+        30
+      ],
+      [
+        -10,
+        25
+      ],
+      [
+        -10,
+        20
+      ],
+      [
+        -10,
+        15
+      ],
+      [
+        -10,
+        10
+      ],
+      [
+        -10,
+        5
+      ],
+      [
+        -10,
+        0
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        -6,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "sampled_install_interference_mm3": [],
+    "removed_for_install": [
+      "P06_Knob",
+      "P10_Rear_cover",
+      "REF_P14_mount_screw_1",
+      "REF_P14_mount_screw_2"
+    ]
+  }
+}

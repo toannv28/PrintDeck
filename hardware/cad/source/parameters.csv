@@ -1,0 +1,69 @@
+﻿Parameter,Default,Unit,Provenance / note
+body_width,136,mm,Proposed enclosure width
+body_height,72,mm,Proposed enclosure height
+body_depth,48,mm,Proposed enclosure depth
+wall,2.4,mm,Proposed FDM wall
+corner_radius,5,mm,Proposed exterior radius
+panel_thickness,2.4,mm,Proposed face panel thickness
+clearance,0.2,mm,User confirmed nominal per-side fit allowance
+tft_pcb_w,58.3,mm,MEASURED by user
+tft_pcb_h,37.6,mm,MEASURED by user
+tft_glass_w,48.8,mm,MEASURED by user
+tft_glass_h,35.4,mm,MEASURED by user
+tft_glass_rise,2,mm,MEASURED above PCB
+tft_total_h,6,mm,MEASURED total thickness
+tft_hole_pitch_x,53.5,mm,MEASURED center distance
+tft_hole_pitch_y,31.2,mm,MEASURED center distance
+tft_hole_d,3,mm,MEASURED hole diameter
+tft_pilot_d,2.1,mm,Proposed M2.5 pilot; test with screw
+tft_pcb_thickness,1.6,mm,ASSUMED bare PCB
+tft_active_w,40.64,mm,"Nominal 2 inch 4:3 diagonal, not measured"
+tft_active_h,30.48,mm,"Nominal 2 inch 4:3 diagonal, not measured"
+encoder_w,26.5,mm,MEASURED by user
+encoder_d,19.3,mm,MEASURED by user
+encoder_total_h,30,mm,MEASURED total by user
+encoder_shaft_d,6,mm,MEASURED D shaft diameter
+encoder_shaft_len,13.5,mm,Reference image dimension
+encoder_thread_d,6.8,mm,Reference image dimension
+encoder_body_w,12,mm,MEASURED encoder body square
+encoder_hole_d,3,mm,MEASURED hole diameter
+encoder_hole_pitch,17,mm,MEASURED center distance parallel to PCB long side
+encoder_hole_offset,6.2,mm,ASSUMED rearward row offset from PCB center; measure
+encoder_header_overhang,4.5,mm,31 mm overall minus 26.5 mm PCB
+encoder_d_flat,4.5,mm,ASSUMED across flat to opposite shaft edge; measure
+encoder_socket_clearance,0.18,mm,Proposed radial clearance; test print
+encoder_press_travel,0.5,mm,ASSUMED encoder push travel
+encoder_mount_pitch,18,mm,Rear-facing P14 screw center pitch
+encoder_mount_wall,3,mm,Rear mounting plate thickness
+encoder_mount_boss_length,6,mm,Boss axial length; M3 self-tapping recommended
+encoder_mount_head_d,5.5,mm,Reference low-profile screw head diameter
+encoder_mount_head_h,2,mm,Reference low-profile screw head height; max 2.5
+encoder_shaft_top_gap,1.5,mm,Proposed shaft clearance from knob top
+knob_d,26,mm,Proposed
+knob_exposure,5,mm,Proposed height above shell
+sht_w,10.5,mm,MEASURED by user
+sht_h,15,mm,MEASURED by user
+esp_w,18,mm,Waveshare PCB width
+esp_h,23.5,mm,Waveshare PCB length
+esp_header_drop,6,mm,ASSUMED header drop below PCB; measure
+esp_pcb_t,1.6,mm,ASSUMED PCB thickness
+esp_usb_center_up,3.25,mm,ASSUMED connector center above PCB lower face
+esp_usb_offset,0,mm,ASSUMED centered USB-C; measure
+switch_w,6,mm,MEASURED / selected switch footprint
+switch_h,6,mm,MEASURED / selected switch footprint
+switch_total_h,5,mm,MEASURED / user confirmed total from bottom to released plunger
+switch_body_h,3.5,mm,ASSUMED switch housing height
+switch_gap,0.15,mm,Proposed released cap-to-plunger gap
+led_count,18,,Proposed integer count
+led_per_m,144,,User strip density
+led_width,12,mm,MEASURED by user
+led_strip_thickness,0.8,mm,ASSUMED flexible PCB envelope
+grille_angle,45,deg,Proposed diagonal angle
+grille_width,2.5,mm,Proposed perpendicular slot width
+grille_pitch,5,mm,Proposed perpendicular slot pitch
+button_w,22,mm,Proposed cap
+button_h,8,mm,Proposed cap
+button_travel,0.6,mm,Proposed cap travel; verify switch travel
+diffuser_h,3,mm,Proposed visible light guide height
+screw_clearance_d,3.2,mm,Proposed M3 clearance
+pilot_d,2.5,mm,ASSUMED pilot; verify fastener or insert

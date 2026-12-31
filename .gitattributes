@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.ino text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.html text eol=lf
+*.png binary
+
+*.zip binary
+*.svg text eol=lf
+
+# Preserve the exact original CAD source, including existing CRLF.
+hardware/cad/source/** -text

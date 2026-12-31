@@ -1,0 +1,22 @@
+{
+  "project": "PrintDeck",
+  "version": "10.0.0-alpha.1",
+  "release_name": "PrintDeck V10.0 Alpha 1 - Modular Foundation",
+  "date": "2026-12-31",
+  "status": "source-prerelease",
+  "baseline": {
+    "version": "9.0.1",
+    "sha256": "49a848138633f5370fe006ccd356e8241bf0948abb71a97612f4e66094b6d2ad"
+  },
+  "board": "Waveshare ESP32-S3-Zero",
+  "display": "ST7789 2 inch, landscape 320x240",
+  "cad_version": "1.1.2",
+  "validation": {
+    "source_audit": "pass",
+    "native_cpp": "pass",
+    "js_syntax": "pass",
+    "cad_integrity": "pass",
+    "esp32_build": "not-run",
+    "physical_test": "not-run"
+  }
+}
